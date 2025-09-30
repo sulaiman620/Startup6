@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Residents</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="scrept.js"></script>
+    
+</head>
+<body>
+<header>
+    <a href="#" class="logo" data-i18n="logo">Startup weekend</a>
+    <nav class="navigation">
+        <a href="ستارت.html" data-i18n="navHome">Home</a>
+        <a href="https://www.techstars.com/" data-i18n="navTechstars">Techstars</a>
+        <a href="#contact" data-i18n="navRegister">Registeration</a>
+        <a href="#contact" data-i18n="navAboutus">About us</a>
+    </nav>
+    <div class="lang-switch">
+        <button class="lang" data-lang="en">EN</button>
+        <button class="lang" data-lang="ar">AR</button>
+    </div>
+</header>
+
+
+
+<!-- client section -->
+  <section class="client_section">
+    <div class="container">
+      
+      <div class="carousel-wrap ">
+        <div class="owl-carousel">
+          <div class="item">
+            <div class="box">
+              <div class="img-box">
+                <img src="images/c-1.png" alt="">
+              </div>
+              <div class="detail-box">
+                <h5>
+                  Tempor incididunt <br>
+                 
+                </h5>
+                <img src="images/quote.png" alt="">
+                <p>
+                  Dipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="item">
+            <div class="box">
+              <div class="img-box">
+                <img src="images/c-2.png" alt="">
+              </div>
+              <div class="detail-box">
+                <h5>
+                  Tempor incididunt <br>
+                  
+                </h5>
+                <img src="images/quote.png" alt="">
+                <p>
+                  Dipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="item">
+            <div class="box">
+              <div class="img-box">
+                <img src="6K-58.jpg" alt="">
+              </div>
+              <div class="detail-box">
+                <h5>
+                  Tempor incididunt <br>
+                 
+                </h5>
+                
+                <p>
+                  Dipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+
+
+<script>
+const langBtns = document.querySelectorAll("#lang-en, #lang-ar");
+const themeBtn = document.getElementById("theme-toggle");
+
+function setLanguage(lang) {
+    document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = el.getAttribute(`data-${lang}`);
+    });
+    localStorage.setItem("lang", lang);
+}
+
+function toggleTheme() {
+    document.body.classList.toggle("dark-theme");
+    localStorage.setItem("theme", document.body.classList.contains("dark-theme") ? "dark" : "light");
+}
+
+langBtns.forEach(btn => btn.addEventListener("click", ()=>setLanguage(btn.id.includes("en")?"en":"ar")));
+themeBtn.addEventListener("click", toggleTheme);
+
+// Load saved settings
+const savedLang = localStorage.getItem("lang") || "en";
+const savedTheme = localStorage.getItem("theme") || "light";
+setLanguage(savedLang);
+if(savedTheme==="dark") document.body.classList.add("dark-theme");
+</script>
+
+
+
+
+
+
+
+<style>
+
+  
+    .client_section {
+  padding-bottom: 150px;
+}
+
+.client_section .heading_container {
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  margin-bottom: 45px;
+}
+
+.client_section .box {
+  padding: 20px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  text-align: center;
+  margin: 20px;
+}
+
+.client_section .box .img-box {
+  width: 90px;
+}
+
+.client_section .box .img-box img {
+  width: 100%;
+}
+
+.client_section .box .detail-box {
+  margin-top: 35px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+
+.client_section .box .detail-box h5 {
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.client_section .box .detail-box h5 span {
+  text-transform: none;
+  font-size: 16px;
+  font-weight: normal;
+  color: #fec016;
+}
+
+.client_section .box .detail-box img {
+  width: 15px;
+  margin: 35px 0;
+}
+
+.client_section .carousel-wrap {
+  margin: 0 auto;
+  padding: 0;
+  position: relative;
+}
+
+.client_section .owl-nav > div {
+  margin-top: -26px;
+  position: absolute;
+  top: 50%;
+  color: #749BC2;
+}
+
+.client_section .owl-carousel .owl-nav .owl-prev,
+.client_section .owl-carousel .owl-nav .owl-next {
+  width: 50px;
+  height: 50px;
+  background-color: #000000;
+  background-size: 16px;
+  background-position: center;
+  border-radius: 100%;
+  background-repeat: no-repeat;
+  position: absolute;
+  bottom: -75px;
+  outline: none;
+}
+
+.client_section .owl-carousel .owl-nav .owl-prev:hover,
+.client_section .owl-carousel .owl-nav .owl-next:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.client_section .owl-carousel .owl-nav .owl-prev {
+  background-image: url(../images/prev.png);
+  left: 50%;
+  -webkit-transform: translateX(-102%);
+          transform: translateX(-102%);
+}
+
+.client_section .owl-carousel .owl-nav .owl-next {
+  right: 50%;
+  background-image: url(../images/next.png);
+  -webkit-transform: translateX(102%);
+          transform: translateX(102%);
+}
+
+.client_section .owl-carousel .owl-dots.disabled,
+.client_section .owl-carousel .owl-nav.disabled {
+  display: block;
+}
+
+.client_section .owl-item.active.center .box {
+  -webkit-box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2);
+          box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2);
+}
+
+.dark-theme {
+    --primary-color: #222;
+    --secondary-color: #111;
+    --text-color: #749BC2;
+    --header-bg: #333;
+}
+</style>
+</body>
+</html>
